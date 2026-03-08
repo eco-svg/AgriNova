@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pulses </title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(to right, #e8f5e9, #ffffff);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    header {
+      width: 100%;
+      background-color: #2e7d32;
+      color: white;
+      text-align: center;
+      padding: 20px 0;
+    }
+
+    main {
+      margin-top: 40px;
+      width: 90%;
+      max-width: 900px;
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(46, 125, 50, 0.15);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+
+    th {
+      background-color: #2e7d32;
+      color: white;
+      padding: 12px;
+    }
+
+    td {
+      padding: 10px;
+      text-align: center;
+      border-bottom: 1px solid #c8e6c9;
+    }
+
+    tr:nth-child(even) {
+      background-color: #f1f8e9;
+    }
+
+    .status {
+      text-align: center;
+      margin-top: 20px;
+      font-weight: bold;
+      color: #2e7d32;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>AI Pulses Suggestions</h1>
+  </header>
+
+  <main>
+
+    <div class="status" id="statusText">
+      Waiting for AI pulses data...
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Pulse Name</th>
+          <th>Soil Type</th>
+          <th>Water Requirement</th>
+        </tr>
+      </thead>
+      <tbody id="pulseTableBody"></tbody>
+    </table>
+
+  </main>
+
+  <script>
+
+function loadPulses(data) {
+
+    const tableBody = document.getElementById("pulseTableBody");
+    const statusText = document.getElementById("statusText");
+
+    tableBody.innerHTML = "";
+
+    if (!data || data.length === 0) {
+        statusText.innerText = "No pulses found.";
+        statusText.style.display = "block";
+        return;
+    }
+
+    statusText.style.display = "none";
+
+    data.forEach(item => {
+
+        const row = `
+        <tr>
+            <td>${item.name}</td>
+            <td>${item.soil}</td>
+            <td>${item.water}</td>
+        </tr>
+        `;
+
+        tableBody.innerHTML += row;
+
+    });
+
+}
+
+
+fetch("/api/pulses")
+.then(response => response.json())
+.then(data => loadPulses(data))
+.catch(error => {
+    console.error(error);
+    document.getElementById("statusText").innerText = "Failed to load AI data";
+});
+
+</script>
+
+</body>
+
+</html>

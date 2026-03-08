@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Crops</title>
+
+<style>
+
+/* Reset */
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:"Segoe UI",Arial,sans-serif;
+}
+
+/* Body */
+body{
+background:linear-gradient(to right,#e8f5e9,#ffffff);
+color:#2e7d32;
+min-height:100vh;
+display:flex;
+flex-direction:column;
+align-items:center;
+}
+
+/* Header */
+header{
+width:100%;
+background-color:#2e7d32;
+padding:20px 0;
+text-align:center;
+color:white;
+box-shadow:0 4px 8px rgba(0,0,0,0.1);
+}
+
+header h1{
+font-size:28px;
+letter-spacing:1px;
+}
+
+/* Main Card */
+main{
+margin-top:60px;
+background-color:white;
+padding:40px;
+border-radius:12px;
+box-shadow:0 8px 20px rgba(46,125,50,0.15);
+width:350px;
+text-align:center;
+}
+
+/* Buttons */
+nav a{
+display:block;
+background-color:#43a047;
+color:white;
+padding:12px;
+margin:15px 0;
+border-radius:8px;
+text-decoration:none;
+font-size:16px;
+transition:0.3s ease;
+}
+
+nav a:hover{
+background-color:#2e7d32;
+transform:translateY(-2px);
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Select Type Of Crop</h1>
+</header>
+
+<main>
+
+<nav>
+
+<a href="{{ url_for('vegetable') }}">Vegetables</a>
+<a href="{{ url_for('fruits') }}">Fruits</a>
+<a href="{{ url_for('pulses') }}">Pulses</a>
+<a href="{{ url_for('exotic') }}">Exotic</a>
+
+</nav>
+
+</main>
+
+</body>
+</html>

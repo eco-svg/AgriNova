@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard</title>
+</head>
+
+<body>
+
+  <header>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", Arial, sans-serif;
+      }
+
+
+      body {
+        background: linear-gradient(to right, #e8f5e9, #ffffff);
+        color: #2e7d32;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+
+      header {
+        width: 100%;
+        background-color: #2e7d32;
+        padding: 20px 0;
+        text-align: center;
+        color: white;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      }
+
+      header h1 {
+        font-size: 28px;
+        letter-spacing: 1px;
+      }
+
+
+      main {
+        margin-top: 40px;
+        background-color: white;
+        padding: 40px;
+        border-radius: 12px;
+        box-shadow: 0 8px 20px rgba(46, 125, 50, 0.15);
+        width: 350px;
+        text-align: center;
+      }
+
+
+      main br {
+        margin-bottom: 15px;
+      }
+
+
+      input[type="date"],
+      input[type="text"] {
+        width: 100%;
+        padding: 10px;
+        margin: 12px 0;
+        border-radius: 8px;
+        border: 2px solid #a5d6a7;
+        outline: none;
+        font-size: 14px;
+        transition: 0.3s;
+      }
+
+      input:focus {
+        border-color: #2e7d32;
+        box-shadow: 0 0 5px rgba(46, 125, 50, 0.4);
+      }
+
+
+      button {
+        background-color: #43a047;
+        color: white;
+        border: none;
+        padding: 10px 18px;
+        margin-top: 10px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 14px;
+        transition: 0.3s ease;
+      }
+
+      button:hover {
+        background-color: #2e7d32;
+        transform: translateY(-2px);
+      }
+
+
+      button a {
+        text-decoration: none;
+        color: white;
+      }
+
+
+
+
+      .nav-btn:hover {
+        background-color: #1b5e20;
+      }
+    </style>
+    <h1>Welcome User </h1>
+    <h3>to <br></h3>
+    <h2>AgriNova</h2>
+
+  </header>
+  <main>
+
+    Enter date <input type="date"> <br>
+    Enter your location <input type="text" id="location" placeholder="">
+    <button onclick="getLocation()">Get Location</button>
+
+    
+
+    <script>
+      function getLocation() {
+        navigator.geolocation.getCurrentPosition(async pos => {
+          const lat = pos.coords.latitude;
+          const lon = pos.coords.longitude;
+
+          const res = await fetch(
+            `https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lon}`
+          );
+
+          const data = await res.json();
+
+          const city =
+            data.address.city ||
+            data.address.town ||
+            data.address.village ||
+            data.address.state;
+
+          document.getElementById("location").value = city;
+        });
+      }
+      
+
+    </script>
+
+  </main>
+  <!-- <button> <a href="crops.html" target="_blank" class="nav-btn">Find Crop Suggestion</a> -->
+    <button>
+    <a href="{{ url_for('crops') }}" target="_blank" class="nav-btn">Find suggestion</a>
+  </button>
+</body>
+
+</html>
